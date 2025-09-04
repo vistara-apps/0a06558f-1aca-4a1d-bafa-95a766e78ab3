@@ -1,0 +1,30 @@
+{
+  "accountAssociation": {
+    "header": "",
+    "payload": "",
+    "signature": ""
+  },
+  "frame": {
+    "version": "1",
+    "name": "AdSpark AI",
+    "subtitle": "Built with Zara",
+    "description": "AdSpark AI is a Base Mini App built with Zara.",
+    "iconUrl": "https://0co.to/images/zara-2.png",
+    "homeUrl": "https://0a06558f1aca4a1dbafa95a766e78ab3-j2ik-h7tncdiyd-vistara.vercel.app",
+    "splashImageUrl": "https://0a06558f1aca4a1dbafa95a766e78ab3-j2ik-h7tncdiyd-vistara.vercel.app/splash.png",
+    "splashBackgroundColor": "#000000",
+    "heroImageUrl": "https://0a06558f1aca4a1dbafa95a766e78ab3-j2ik-h7tncdiyd-vistara.vercel.app/image.png",
+    "tagline": "AdSpark AI",
+    "screenshotUrls": [
+      "https://0a06558f1aca4a1dbafa95a766e78ab3-j2ik-h7tncdiyd-vistara.vercel.app/screenshot.png",
+      "https://0a06558f1aca4a1dbafa95a766e78ab3-j2ik-h7tncdiyd-vistara.vercel.app/screenshot.png"
+    ],
+    "primaryCategory": "social",
+    "tags": [
+      "base",
+      "miniapp",
+      "onchainkit"
+    ],
+    "webhookUrl": "https://0a06558f1aca4a1dbafa95a766e78ab3-j2ik-h7tncdiyd-vistara.vercel.app/api/webhook"
+  }
+}
