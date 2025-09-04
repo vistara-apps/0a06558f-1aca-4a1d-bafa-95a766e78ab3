@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, ChangeEvent } from 'react';
 import { UploadArea } from './UploadArea';
 import { TextInputWithLabel } from './TextInputWithLabel';
 import { PrimaryButton } from './PrimaryButton';
@@ -189,7 +189,7 @@ export function AdGenerator({ userId, userCredits, onCreditsUpdate }: AdGenerato
                 variant="textarea"
                 placeholder="e.g., Organic skincare serum that reduces wrinkles and brightens skin..."
                 value={productDescription}
-                onChange={(e) => setProductDescription(e.target.value)}
+                onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setProductDescription(e.target.value)}
               />
             </div>
 
@@ -201,7 +201,7 @@ export function AdGenerator({ userId, userCredits, onCreditsUpdate }: AdGenerato
                 label="Target Audience"
                 placeholder="e.g., Women aged 25-40 interested in natural beauty products"
                 value={targetAudience}
-                onChange={(e) => setTargetAudience(e.target.value)}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => setTargetAudience(e.target.value)}
               />
             </div>
 
@@ -213,7 +213,7 @@ export function AdGenerator({ userId, userCredits, onCreditsUpdate }: AdGenerato
                 label="What action do you want users to take?"
                 placeholder="e.g., Visit website, make purchase, sign up for newsletter"
                 value={adGoal}
-                onChange={(e) => setAdGoal(e.target.value)}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => setAdGoal(e.target.value)}
               />
             </div>
 

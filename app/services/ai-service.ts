@@ -1,11 +1,18 @@
 import OpenAI from 'openai';
 import { GenerationRequest, VisualAsset, AdCopy } from '../types';
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY || process.env.OPENROUTER_API_KEY,
-  baseURL: "https://openrouter.ai/api/v1",
-  dangerouslyAllowBrowser: true,
-});
+let openai: OpenAI | null = null;
+
+function getOpenAI(): OpenAI {
+  if (!openai) {
+    openai = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY || process.env.OPENROUTER_API_KEY || 'dummy-key-for-build',
+      baseURL: "https://openrouter.ai/api/v1",
+      dangerouslyAllowBrowser: true,
+    });
+  }
+  return openai;
+}
 
 export class AIService {
   static async generateAdCopy(request: GenerationRequest): Promise<AdCopy[]> {
@@ -28,7 +35,7 @@ Use modern social media language and trending phrases.
 Format as JSON array with objects containing: headline, bodyText, callToAction, platform
 `;
 
-      const completion = await openai.chat.completions.create({
+      const completion = await getOpenAI().chat.completions.create({
         model: 'google/gemini-2.0-flash-001',
         messages: [
           {
@@ -109,7 +116,7 @@ Each prompt should be detailed and specify:
 Format as a simple array of 3 strings, each being a complete image generation prompt.
 `;
 
-      const completion = await openai.chat.completions.create({
+      const completion = await getOpenAI().chat.completions.create({
         model: 'google/gemini-2.0-flash-001',
         messages: [
           {
